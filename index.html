@@ -6,6 +6,10 @@
 <title>Forge by Hadi</title>
 <meta name="description" content="Calorie and macro calculator, weight tracker, training programs and an exercise explorer for lifters.">
 <meta name="theme-color" content="#eef1f6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Forge">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%8B%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
 <style>
@@ -291,13 +295,111 @@ header nav a{padding:8px 16px}
 @keyframes cfR{from{transform:scale(.3);opacity:1}to{transform:scale(7);opacity:0}}
 #wFab.wwin{animation:wwn .9s ease-in-out 3;box-shadow:0 0 0 4px #5ec8ff,0 0 30px 8px rgba(70,170,255,.7)}
 @keyframes wwn{0%,100%{transform:scale(1)}30%{transform:scale(1.18) rotate(-4deg)}60%{transform:scale(.96) rotate(3deg)}}
+
+/* ---- Login + VIP ---- */
+button.cbtn{font:inherit;font-weight:700;cursor:pointer}
+.vipb{display:none;background:linear-gradient(135deg,#ffd75e,#ff9f1c);color:#1b1200;border:2px solid var(--ink);padding:0 7px;font-size:.72rem;letter-spacing:.08em;border-radius:4px;transform:rotate(-4deg)}
+nav a.vo{display:none}
+:root[data-vip] .vipb{display:inline-block}
+:root[data-vip] nav a.vo{display:block}
+:root[data-vip]{--bg:#0c0816;--sf:#171028;--ink:#f4ecff;--mut:#b8a8d8;--acc:#ffc531;--aci:#1b1200;--pop:#b57bff;--bad:#ff8a9b;color-scheme:dark}
+:root[data-vip] body{background:radial-gradient(900px 520px at 88% -8%,rgba(181,123,255,.28),transparent 60%),radial-gradient(700px 420px at 0% 22%,rgba(255,197,49,.13),transparent 60%),var(--bg);background-attachment:fixed}
+:root[data-vip] h1 mark{background:linear-gradient(135deg,#ffd75e,#ff9f1c);color:#1b1200}
+:root[data-vip] .logo i{background:linear-gradient(135deg,#ffd75e,#ff9f1c);color:#1b1200}
+.lgo{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,8,18,.62);backdrop-filter:blur(4px)}
+.lgo.on{display:flex}
+.lgc{width:100%;max-width:380px;animation:lgIn .25s cubic-bezier(.2,.9,.3,1.3)}
+.lgc h3{margin:0 0 4px;font-size:1.5rem}
+.lgc .row2{display:flex;gap:10px;margin-top:16px}
+.lgc .row2 button{flex:1}
+.lgc .lgx{background:var(--sf);color:var(--ink)}
+.lgerr{color:var(--bad);font-weight:700;min-height:1.4em;margin:10px 0 0;font-size:.92rem}
+.lgc.shake{animation:lgSh .35s}
+.lgt{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translate(-50%,30px);opacity:0;z-index:90;background:linear-gradient(135deg,#ffd75e,#ff9f1c);color:#1b1200;font-weight:700;border:2px solid #1b1200;border-radius:4px;padding:10px 18px;box-shadow:4px 4px 0 #1b1200;transition:all .35s cubic-bezier(.2,.9,.3,1.3);pointer-events:none;text-align:center}
+.lgt.on{opacity:1;transform:translate(-50%,0)}
+@keyframes lgIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes lgSh{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+@media(prefers-reduced-motion:reduce){.lgc,.lgc.shake,.lgt{animation:none;transition:none}}
+
+/* ---- VIP polish ---- */
+.lgcr{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;margin-bottom:10px;background:linear-gradient(135deg,#ffd75e,#ff9f1c);box-shadow:0 8px 22px rgba(255,159,28,.35)}
+.lgc{border-radius:18px!important}
+.lgc input{border-radius:10px}
+:root[data-vip]{--gold:linear-gradient(135deg,#ffd75e,#ff9f1c);--line:rgba(255,197,49,.28)}
+:root[data-vip] header{background:rgba(12,8,22,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+:root[data-vip] header::after{content:"";display:block;height:2px;background:linear-gradient(90deg,transparent,#ffc531,#b57bff,transparent);opacity:.8}
+:root[data-vip] section{border-top:1px solid var(--line)}
+:root[data-vip] .card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 55%),var(--sf);box-shadow:0 14px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06)}
+:root[data-vip] input,:root[data-vip] select,:root[data-vip] textarea{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04)}
+:root[data-vip] input:focus,:root[data-vip] select:focus,:root[data-vip] textarea:focus{border-color:#ffc531;box-shadow:0 0 0 3px rgba(255,197,49,.2);outline:none}
+:root[data-vip] .b,:root[data-vip] .cbtn,:root[data-vip] .chip{background:var(--gold);color:#1b1200;border:0;border-radius:10px;box-shadow:0 6px 18px rgba(255,159,28,.28)}
+:root[data-vip] .b.alt,:root[data-vip] .lgx{background:rgba(255,255,255,.07);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+:root[data-vip] .b:hover,:root[data-vip] .cbtn:hover,:root[data-vip] .chip:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,159,28,.42)}
+:root[data-vip] .b:active,:root[data-vip] .cbtn:active,:root[data-vip] .chip:active{transform:scale(.97);box-shadow:none}
+:root[data-vip] .seg button,:root[data-vip] .ph,:root[data-vip] .opt{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04)}
+:root[data-vip] .seg button[aria-pressed=true],:root[data-vip] .ph[aria-pressed=true],:root[data-vip] .opt[aria-pressed=true]{background:var(--gold);color:#1b1200;border-color:transparent;box-shadow:0 8px 20px rgba(255,159,28,.3)}
+:root[data-vip] .tag{border:0;border-radius:999px;background:rgba(181,123,255,.22);color:#e4d0ff}
+:root[data-vip] h2{background:linear-gradient(90deg,#fff,#ffd75e);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+:root[data-vip] nav a:hover{text-decoration-color:#ffc531}
+:root[data-vip] .vipb{border:0;background:var(--gold);background-size:200% 100%;animation:vipSh 3.2s linear infinite;box-shadow:0 0 14px rgba(255,197,49,.55)}
+@keyframes vipSh{0%{background-position:0 0}100%{background-position:200% 0}}
+@media(prefers-reduced-motion:reduce){:root[data-vip] .vipb{animation:none}}
+
+/* ---- VIP motion ---- */
+.vbg{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+:root[data-vip] .vbg{display:block}
+.vbg i{position:absolute;width:460px;height:460px;border-radius:50%;opacity:.55;will-change:transform}
+.vbg i:nth-child(1){left:-140px;top:8%;background:radial-gradient(circle,rgba(255,197,49,.26),transparent 65%);animation:vOrb1 16s ease-in-out infinite alternate}
+.vbg i:nth-child(2){right:-160px;top:-60px;background:radial-gradient(circle,rgba(181,123,255,.34),transparent 65%);animation:vOrb2 19s ease-in-out infinite alternate}
+.vbg i:nth-child(3){left:30%;bottom:-220px;background:radial-gradient(circle,rgba(255,79,216,.2),transparent 65%);animation:vOrb1 22s ease-in-out infinite alternate-reverse}
+.vbg::before{content:"";position:absolute;inset:0;opacity:.55;background-size:260px 260px;background-image:radial-gradient(1.6px 1.6px at 30px 40px,#fff,transparent),radial-gradient(1.4px 1.4px at 120px 150px,#ffd75e,transparent),radial-gradient(1.2px 1.2px at 200px 60px,#fff,transparent),radial-gradient(1.6px 1.6px at 70px 210px,#d9b8ff,transparent),radial-gradient(1.2px 1.2px at 230px 220px,#fff,transparent);animation:vTw 4.5s ease-in-out infinite alternate}
+@keyframes vOrb1{to{transform:translate(120px,-90px) scale(1.2)}}
+@keyframes vOrb2{to{transform:translate(-130px,110px) scale(1.15)}}
+@keyframes vTw{from{opacity:.2}to{opacity:.7}}
+:root[data-vip] h1 mark{background:linear-gradient(100deg,#ffd75e,#ff9f1c,#ff6bd6,#ffd75e);background-size:250% 100%;animation:vGr 6s linear infinite}
+@keyframes vGr{to{background-position:250% 0}}
+:root[data-vip] .logo i{animation:vBob 3s ease-in-out infinite}
+@keyframes vBob{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-3px)}}
+:root[data-vip] .card{transition:transform .25s,box-shadow .25s,border-color .25s}
+:root[data-vip] .card:hover{transform:translateY(-4px);border-color:rgba(255,197,49,.6);box-shadow:0 20px 44px rgba(0,0,0,.45),0 0 28px rgba(255,197,49,.14)}
+:root[data-vip] .chip{animation:vPulse 2.8s ease-in-out infinite}
+@keyframes vPulse{0%,100%{box-shadow:0 6px 18px rgba(255,159,28,.28)}50%{box-shadow:0 6px 26px rgba(255,159,28,.6)}}
+/* login modal profile mode */
+.lgprof{display:none}
+.lgo[data-m=prof] .lgf{display:none}
+.lgo[data-m=prof] .lgprof{display:block}
+.lgprof h3{margin:0 0 4px;font-size:1.5rem}
+/* welcome splash */
+.vsp{position:fixed;inset:0;z-index:95;display:grid;place-items:center;text-align:center;background:radial-gradient(620px 420px at 50% 38%,rgba(181,123,255,.38),transparent 65%),radial-gradient(520px 340px at 50% 70%,rgba(255,197,49,.16),transparent 65%),#0c0816;opacity:0;visibility:hidden;transition:opacity .55s,visibility .55s;cursor:pointer}
+.vsp.on{opacity:1;visibility:visible}
+.vspi{position:relative;padding:20px}
+.vcr{font-size:4.6rem;line-height:1;filter:drop-shadow(0 8px 26px rgba(255,197,49,.65))}
+.vwl{margin-top:10px;color:#d9c9f5;font-size:1.05rem;letter-spacing:.18em;text-transform:uppercase}
+.vnm{margin-top:2px;font-size:clamp(2.6rem,13vw,4.6rem);font-weight:700;line-height:1.1;letter-spacing:-.02em;background:linear-gradient(100deg,#fff,#ffd75e,#ff9f1c,#fff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.vvp{display:inline-block;margin-top:14px;padding:3px 18px;border-radius:999px;font-weight:700;letter-spacing:.3em;color:#1b1200;background:linear-gradient(135deg,#ffd75e,#ff9f1c);box-shadow:0 0 30px rgba(255,197,49,.6)}
+.vsp.on .vcr{animation:vDrop .9s cubic-bezier(.2,.9,.3,1.4) both,vFl 3s ease-in-out .9s infinite}
+.vsp.on .vwl{animation:vUp .6s .35s both}
+.vsp.on .vnm{animation:vUp .7s .5s both,vGr 3s linear infinite}
+.vsp.on .vvp{animation:vPop .6s .85s cubic-bezier(.2,.9,.3,1.5) both}
+@keyframes vDrop{from{opacity:0;transform:translateY(-70px) scale(.5) rotate(-18deg)}to{opacity:1;transform:none}}
+@keyframes vFl{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes vUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes vPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.vsk{position:absolute;color:#ffd75e;opacity:0;pointer-events:none}
+.vsp.on .vsk{animation:vTk 2.2s ease-in-out infinite}
+@keyframes vTk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+.vcf{position:fixed;inset:0;z-index:96;pointer-events:none;overflow:hidden}
+.vcf span{position:absolute;top:-30px;will-change:transform;animation:vCf linear forwards}
+@keyframes vCf{to{transform:translate(var(--dx),112vh) rotate(var(--rt))}}
+@media(prefers-reduced-motion:reduce){.vbg i,.vbg::before,:root[data-vip] h1 mark,:root[data-vip] .logo i,:root[data-vip] .chip,.vsp.on .vcr,.vsp.on .vwl,.vsp.on .vnm,.vsp.on .vvp,.vsp.on .vsk{animation:none!important;opacity:1}.vsk{display:none}}
 </style>
 </head>
 <body>
 <header><div class="w">
-  <a class="logo" href="#top"><i>F</i><span>Forge <small>by Hadi</small></span></a>
+  <a class="logo" href="#top"><i>F</i><span>Forge <small>by Hadi</small></span><b class="vipb">VIP</b></a>
   <a class="chip" href="#calc" aria-label="Your daily calories"><span id="navK">0</span>&nbsp;kcal</a>
-  <div class="navw"><nav><a href="#calc">Calculator</a><a href="#tracker">Tracker</a><a href="#training">Training</a><a href="#ai">Gym AI</a><a href="#weights">Workout</a><a href="#rate">Rate us</a></nav><button type="button" id="navMore" hidden aria-hidden="true" tabindex="-1">›</button></div>
+  <div class="navw"><nav><a href="#calc">Calculator</a><a href="#tracker">Tracker</a><a href="#training">Training</a><a href="#ai">Gym AI</a><a href="#weights">Workout</a><a href="#scan" class="vo">Scanner</a><a href="#rate">Rate us</a></nav><button type="button" id="navMore" hidden aria-hidden="true" tabindex="-1">›</button></div>
+  <button type="button" class="cbtn" id="lgBtn">Log in</button>
   <a class="cbtn" href="#contact">Contact</a>
 </div></header>
 <div id="pBg"></div>
@@ -1369,6 +1471,90 @@ function load(){Promise.all([1,2,3,4,5].map(function(i){return fetch(U+'/s'+i).t
 function submit(n){if(sent===n)return;var ch=Promise.resolve();if(sent)ch=fetch(U+'/s'+sent+'/down');ch.then(function(){return fetch(U+'/s'+n+'/up')}).then(function(r){if(!r.ok)throw 0;sent=n;try{localStorage.setItem('forge-rate-sent',n)}catch(e){}load()}).catch(function(){})}
 document.querySelectorAll('#rStars button').forEach(function(b){b.addEventListener('click',function(){submit(+b.dataset.v)})});
 window.addEventListener('hashchange',function(){if(location.hash==='#rate')load()});load();})();
+</script>
+
+<div class="lgo" id="lgO" data-m="in" role="dialog" aria-modal="true" aria-labelledby="lgH">
+  <div class="card lgc" id="lgC">
+    <div class="lgcr" aria-hidden="true">👑</div>
+    <div class="lgf">
+      <h3 id="lgH">Welcome back</h3>
+      <p class="mut" style="margin:0 0 14px">Log in once. This device will remember you.</p>
+      <label for="lgU">Username<input id="lgU" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+      <label for="lgP" style="margin-top:10px">Password<input id="lgP" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+      <p class="lgerr" id="lgE" role="alert"></p>
+      <div class="row2"><button type="button" class="b" id="lgGo">Log in</button><button type="button" class="b lgx" id="lgX">Cancel</button></div>
+    </div>
+    <div class="lgprof">
+      <h3>Hi, <span id="lgN"></span></h3>
+      <p class="mut" style="margin:0">VIP is on for this device.</p>
+      <div class="row2"><button type="button" class="b lgx" id="lgOut">Log out</button><button type="button" class="b" id="lgX2">Close</button></div>
+    </div>
+  </div>
+</div>
+<div class="vbg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="vsp" id="vSp" aria-hidden="true"><div class="vspi"><div class="vcr">👑</div><div class="vwl" id="vWl">Welcome back</div><div class="vnm" id="vNm"></div><div class="vvp">VIP</div></div></div>
+<div class="lgt" id="lgT" role="status"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+/* VIP accounts: username (not case-sensitive) -> password (case-sensitive) */
+var ACC={kareem:{name:"Kareem",pass:"Kareem"}};
+var KEY="forge-vip",root=document.documentElement,user=null,sp=$("vSp"),spT=0;
+function save(u){try{localStorage.setItem(KEY,u)}catch(e){}try{document.cookie=KEY+"="+u+";max-age=31536000;path=/;SameSite=Lax"}catch(e){}}
+function wipe(){try{localStorage.removeItem(KEY)}catch(e){}try{document.cookie=KEY+"=;max-age=0;path=/"}catch(e){}}
+function load(){var v=null;try{v=localStorage.getItem(KEY)}catch(e){}
+  if(!v){try{var m=document.cookie.match(new RegExp("(?:^|; )"+KEY+"=([^;]*)"));if(m)v=m[1]}catch(e){}}
+  return v}
+function toast(t){var e=$("lgT");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2600)}
+function apply(){
+  var on=!!user;
+  if(on)root.setAttribute("data-vip","1");else root.removeAttribute("data-vip");
+  $("scan").classList.toggle("hid",!on);
+  $("lgBtn").textContent=on?"\u{1F451} "+user:"Log in";
+  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",on?"#0c0816":"#eef1f6");
+  try{window.dispatchEvent(new Event("resize"))}catch(e){}
+}
+/* welcome splash + confetti */
+var skDone=0;
+function sparkles(){if(skDone)return;skDone=1;var h=$("vSp").firstChild,Z=["✦","✧","★"];
+  for(var i=0;i<16;i++){var k=document.createElement("span");k.className="vsk";k.textContent=Z[i%3];
+    k.style.cssText="left:"+(Math.random()*110-5)+"%;top:"+(Math.random()*120-10)+"%;font-size:"+(10+Math.random()*16)+"px;animation-delay:"+(Math.random()*2)+"s";h.appendChild(k)}}
+function burst(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var c=document.createElement("div");c.className="vcf";
+  var Z=["✦","●","♛","★","◆"],C=["#ffd75e","#ff9f1c","#b57bff","#ff6bd6","#ffffff"];
+  for(var i=0;i<40;i++){var p=document.createElement("span");p.textContent=Z[i%5];
+    p.style.cssText="left:"+(Math.random()*100)+"%;color:"+C[i%5]+";font-size:"+(12+Math.random()*18)+"px;animation-delay:"+(Math.random()*.8)+"s;animation-duration:"+(2.4+Math.random()*1.6)+"s;--dx:"+((Math.random()-.5)*260)+"px;--rt:"+((Math.random()-.5)*900)+"deg";c.appendChild(p)}
+  document.body.appendChild(c);setTimeout(function(){c.remove()},5200)}
+function hideSp(){clearTimeout(spT);sp.classList.remove("on");sp.setAttribute("aria-hidden","true")}
+function showSp(fresh){
+  $("vNm").textContent=user;$("vWl").textContent=fresh?"Welcome":"Welcome back";
+  sparkles();sp.classList.remove("on");void sp.offsetWidth;sp.classList.add("on");sp.setAttribute("aria-hidden","false");
+  if(fresh)burst();
+  clearTimeout(spT);spT=setTimeout(hideSp,fresh?3200:2400)}
+sp.onclick=hideSp;
+/* modal */
+var o=$("lgO");
+function openM(){
+  if(user){$("lgN").textContent=user;o.setAttribute("data-m","prof")}
+  else{o.setAttribute("data-m","in");$("lgE").textContent="";$("lgU").value="";$("lgP").value="";setTimeout(function(){$("lgU").focus()},50)}
+  o.classList.add("on")}
+function closeM(){o.classList.remove("on")}
+function login(){
+  var u=$("lgU").value.trim().toLowerCase(),p=$("lgP").value,a=ACC[u];
+  if(a&&a.pass===p){user=a.name;save(u);closeM();apply();showSp(true)}
+  else{$("lgE").textContent="Wrong username or password.";var c=$("lgC");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}}
+function logout(){user=null;wipe();closeM();apply();toast("Logged out")}
+$("lgBtn").onclick=openM;$("lgGo").onclick=login;$("lgX").onclick=closeM;$("lgX2").onclick=closeM;$("lgOut").onclick=logout;
+o.addEventListener("click",function(e){if(e.target===this)closeM()});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){if(sp.classList.contains("on"))hideSp();else closeM()}
+  if(e.key==="Enter"&&o.classList.contains("on")&&(e.target===$("lgU")||e.target===$("lgP")))login()});
+var k=load();if(k&&ACC[k])user=ACC[k].name;
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+apply();
+if(user)showSp(false);
+})();
 </script>
 </body>
 </html>
