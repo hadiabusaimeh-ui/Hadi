@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Forge by Hadi</title>
-<script defer src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <meta name="description" content="Calorie and macro calculator, weight tracker, training programs and an exercise explorer for lifters.">
 <meta name="theme-color" content="#eef1f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%8B%EF%B8%8F%3C/text%3E%3C/svg%3E">
@@ -79,7 +78,7 @@ footer{border-top:2px solid var(--ink);padding:24px 0;color:var(--mut);font-size
 .cbtn{font-weight:700;background:var(--acc);color:var(--aci);border:2px solid var(--ink);padding:3px 12px;border-radius:4px;text-decoration:none;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
 nav a.on{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:3px}
 .tw{overflow-x:auto;margin-top:6px}.tw table{border-collapse:collapse;width:100%;font-size:.88rem}.tw th,.tw td{border:2px solid var(--ink);padding:5px 8px;text-align:start;vertical-align:top}.tw td{white-space:pre-line}.tw th{background:var(--pop);color:#0e1726}
-@media(max-width:700px){header .w{flex-wrap:wrap}.navw{order:3;width:100%;margin:0}.navw nav{width:100%}.chip{margin-inline-start:auto}}
+
 #trTog{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;min-width:40px;padding:0 13px;font:inherit;font-size:1.25rem;font-weight:800;line-height:1;color:var(--ink);background:var(--sf);border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s,background .15s}
 #trTog:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
 #trTog[aria-pressed=true]{background:var(--acc);color:var(--aci)}
@@ -215,15 +214,93 @@ nav a:hover,.pl:hover{transform:translateY(-2px)}
 #reader{border:2px dashed var(--mut);border-radius:4px;min-height:0}#reader:empty{display:none}
 .sbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.sbtns .b{flex:1 1 150px;text-align:center}
 .fq{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.fq button{font:inherit;font-size:.85rem;font-weight:700;background:var(--sf);color:var(--ink);border:2px solid var(--ink);border-radius:4px;padding:5px 11px;cursor:pointer}.fq button:hover{background:var(--acc);color:var(--aci)}
+
+header nav a b,header nav a small{display:none}header nav a span{display:inline}
+/* header: logo row + scrollable menu row */
+header .w{flex-wrap:wrap;row-gap:6px}
+.logo{margin-inline-end:auto}
+.chip{order:1}.cbtn{order:2}
+.navw{order:3;flex:1 1 100%;margin:0;min-width:0}
+header nav{width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;gap:6px;padding:2px 2px 4px;touch-action:pan-x}
+header nav a{flex:none;padding:6px 14px;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:999px;font-weight:700}
+header nav a.on{background:var(--acc);color:var(--aci);border-color:var(--ink);text-decoration:none}
+html{scroll-padding-top:120px}
+
+/* ===== Hydration ===== */
+.wtr{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
+#wSvg{width:150px;max-width:42vw;height:auto;color:var(--ink);filter:drop-shadow(0 10px 14px rgba(20,80,180,.25))}
+#wLvl{transition:transform 1.3s cubic-bezier(.3,1.15,.4,1)}
+.wv{animation:wvm 2.4s linear infinite}.wv.w2{animation-duration:3.6s;animation-direction:reverse}
+@keyframes wvm{to{transform:translateX(60px)}}
+.bb{fill:#fff;opacity:.5;animation:bbr 4s ease-in infinite}.bb.b2{animation-delay:1.2s;animation-duration:5s}.bb.b3{animation-delay:2.4s;animation-duration:3.6s}
+@keyframes bbr{from{transform:translateY(60px);opacity:0}30%{opacity:.6}to{transform:translateY(-40px);opacity:0}}
+#wSvg.sp{animation:wsp .6s cubic-bezier(.2,1.4,.4,1)}@keyframes wsp{30%{transform:scale(1.07) rotate(-3deg)}60%{transform:scale(.97) rotate(2deg)}}
+.wtI{text-align:center;flex:1 1 150px}.wbig b{font-size:2.6rem;line-height:1}.wbig span{font-size:1.1rem;color:var(--mut)}
+.wq{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.wq button{font:inherit;font-weight:700;color:var(--ink);background:var(--sf);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.wq button:hover{background:var(--acc);color:var(--aci)}.wq button[aria-pressed=true]{background:var(--acc);color:var(--aci)}
+.wlg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.wlg span{background:color-mix(in srgb,var(--acc) 14%,var(--sf));border-radius:999px;padding:3px 10px;font-size:.85rem;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.wv,.bb{animation:none}#wLvl{transition:none}}
+/* nicer menu pills */
+header nav{gap:8px;padding:4px 4px 8px}
+header nav a{display:flex;align-items:center;gap:6px;padding:8px 16px;background:var(--sf);border:2px solid var(--ink);border-radius:999px;box-shadow:0 3px 0 var(--ink);font-weight:700;transition:transform .2s,box-shadow .2s,background .2s}
+header nav a b{display:inline;font-size:1.05rem;font-weight:400}
+header nav a:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink);text-decoration:none}
+header nav a:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+header nav a.on{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 65%,#7ee8ff));color:var(--aci);box-shadow:0 3px 0 var(--ink),0 8px 18px -6px var(--acc)}
+
+/* ===== corner water widget ===== */
+#wDock{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#wFab{display:flex;align-items:center;gap:10px;font:inherit;color:var(--ink);background:var(--sf);border:2px solid var(--ink);border-radius:999px;padding:6px 16px 6px 12px;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.45),0 3px 0 var(--ink)}
+#wFab #wSvg{width:26px;height:auto;filter:none;flex:none}
+#wFab:hover{transform:translateY(-2px)}#wFab:active{transform:scale(.96)}
+.wtx{display:grid;text-align:left;line-height:1.15}.wtx b{font-size:1.05rem}.wtx small{color:var(--mut);font-size:.72rem}
+#wPanel{width:min(240px,calc(100vw - 24px));font-size:.9rem;background:var(--sf);color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:10px;box-shadow:0 24px 50px -12px rgba(0,0,0,.5);max-height:calc(100vh - 150px);overflow:auto;transform-origin:bottom right;animation:wpi .3s cubic-bezier(.2,1.2,.35,1)}
+#wPanel.hid{display:none}
+@keyframes wpi{from{opacity:0;transform:translateY(14px) scale(.92)}}
+.wph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#wX{font:inherit;font-weight:700;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+footer{padding-bottom:84px}
+/* menu: plain text pills */
+header nav a{padding:8px 16px}
+/* contact */
+.ct{max-width:520px}.cth{display:flex;align-items:center;gap:12px;margin-bottom:14px}.cth p{margin:0}
+.cth i{width:46px;height:46px;background:var(--pop);color:#0e1726;border:2px solid var(--ink);border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1.3rem;transform:rotate(-6deg)}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ctl a.b{display:flex;flex-direction:column;gap:2px;padding:14px;text-align:left;text-decoration:none}.ctl a.b b{font-size:1.05rem}.ctl a.b small{font-weight:400;opacity:.85}
+#contact textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:10px;padding:10px;margin-top:3px}
+
+#rStars{display:flex;justify-content:center;gap:6px;margin:6px 0}
+#rStars button{font:inherit;font-size:2.6rem;line-height:1;background:none;border:0;padding:2px 4px;cursor:pointer;color:var(--mut);opacity:.4;transition:transform .2s cubic-bezier(.2,1.5,.4,1),color .2s,opacity .2s}
+#rStars button.on{color:#f5b301;opacity:1;text-shadow:0 0 14px rgba(245,179,1,.55)}
+#rStars button:hover{transform:scale(1.2) rotate(-6deg)}#rStars button.pop{animation:stp .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes stp{40%{transform:scale(1.5) rotate(12deg)}}
+#wPanel .wbig b{font-size:1.7rem}#wPanel label{font-size:.85rem}
+
+.cfx{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.cfx span{position:absolute;top:-30px;animation:cfF linear forwards;will-change:transform}
+@keyframes cfF{to{transform:translate(var(--dx),110vh) rotate(var(--rt));opacity:.9}}
+.cfm{position:absolute;left:50%;top:38%;transform:translateX(-50%);background:var(--sf);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:12px 26px;font-weight:800;font-size:1.3rem;box-shadow:0 18px 40px -10px rgba(0,0,0,.5);animation:cfM 3.6s cubic-bezier(.2,1.3,.4,1) forwards;white-space:nowrap}
+@keyframes cfM{0%{opacity:0;transform:translateX(-50%) scale(.4)}12%{opacity:1;transform:translateX(-50%) scale(1.08)}20%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-20px)}}
+.rcom{margin:10px 0 14px;text-align:left}.rcom .avg{text-align:center;margin-bottom:8px}.rcom .avg b{font-size:2rem}
+.rrow{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;gap:8px;font-size:.85rem;margin:3px 0}.rbar{height:10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}.rbar i{display:block;height:100%;background:#f5b301;border-radius:999px;transition:width .8s cubic-bezier(.3,1.1,.4,1)}
+
+.cfw{position:absolute;left:-10%;right:-10%;bottom:-60%;height:60%;background:linear-gradient(180deg,rgba(120,210,255,.0),rgba(60,160,255,.55) 30%,rgba(20,90,220,.75));border-radius:50% 50% 0 0/22% 22% 0 0;animation:cfW 3s cubic-bezier(.3,.8,.3,1) forwards}
+@keyframes cfW{0%{transform:translateY(0)}35%{transform:translateY(-75%);opacity:1}70%{transform:translateY(-75%) scaleX(1.05);opacity:.9}100%{transform:translateY(-10%);opacity:0}}
+.cfb{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;animation:cfB 1.1s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes cfB{to{transform:translate(var(--bx),var(--by)) scale(.2);opacity:0}}
+.cfr{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:3px solid #5ec8ff;border-radius:50%;animation:cfR 1.4s ease-out forwards}
+@keyframes cfR{from{transform:scale(.3);opacity:1}to{transform:scale(7);opacity:0}}
+#wFab.wwin{animation:wwn .9s ease-in-out 3;box-shadow:0 0 0 4px #5ec8ff,0 0 30px 8px rgba(70,170,255,.7)}
+@keyframes wwn{0%,100%{transform:scale(1)}30%{transform:scale(1.18) rotate(-4deg)}60%{transform:scale(.96) rotate(3deg)}}
 </style>
 </head>
 <body>
 <header><div class="w">
   <a class="logo" href="#top"><i>F</i><span>Forge <small>by Hadi</small></span></a>
-  <div class="navw"><nav><a href="#calc">Calculator</a><a href="#tracker">Tracker</a><a href="#training">Training</a><a href='#ai'>Gym AI</a><a href='#scan'>Scan</a><a href='#weights'>Workout</a></nav><button type="button" id="navMore" aria-label="Scroll the menu to the end">›</button></div>
-  <a class="chip" href="#calc" aria-label="Your daily calories"><span id="navK">0</span> kcal</a>
+  <a class="chip" href="#calc" aria-label="Your daily calories"><span id="navK">0</span>&nbsp;kcal</a>
+  <div class="navw"><nav><a href="#calc">Calculator</a><a href="#tracker">Tracker</a><a href="#training">Training</a><a href="#ai">Gym AI</a><a href="#weights">Workout</a><a href="#rate">Rate us</a></nav><button type="button" id="navMore" hidden aria-hidden="true" tabindex="-1">›</button></div>
   <a class="cbtn" href="#contact">Contact</a>
 </div></header>
+<div id="pBg"></div>
 
 <main id="top">
 <div class="w top" id="calc">
@@ -358,15 +435,44 @@ nav a:hover,.pl:hover{transform:translateY(-2px)}
   <div id='wApp'></div>
 </div></section>
 
-<section id='scan'><div class='w'>
+<div id='wDock'>
+  <div id='wPanel' class='hid' role='dialog' aria-label='Water intake'>
+    <div class='wph'><b>💧 Water today</b><button type='button' id='wX' aria-label='Close'>✕</button></div>
+    <div class='wbig'><b id='wNow'>0</b><span> / <span id='wTot'>3000</span> ml</span></div>
+    <p id='wMsg' class='mut'></p><p id='wLeft' class='mut' style='margin-top:0'></p>
+    <label>I drank (ml)</label>
+    <div class='cf' style='margin-top:6px'><input id='wAmt' type='number' inputmode='numeric' min='1' max='5000' placeholder='e.g. 200'><button type='button' class='b' id='wPlus'>Add</button></div>
+        <label style='margin-top:12px'>Bottle size (ml)</label>
+    <div class='wq' id='wSz'><button type='button'>2000</button><button type='button'>3000</button><button type='button'>5000</button></div>
+    <div class='sbtns'><button type='button' class='b alt' id='wUndo'>Undo</button><button type='button' class='b alt' id='wReset'>Reset today</button></div>
+    <div id='wLog' class='mut'></div>
+  </div>
+  <button type='button' id='wFab' aria-expanded='false' aria-controls='wPanel' aria-label='Water intake'>
+    <svg id='wSvg' viewBox='0 0 120 262' aria-hidden='true'>
+      <defs><clipPath id='wClip'><path d='M44 10h32v13c0 8 24 14 24 34v184c0 11-8 17-16 17H36c-8 0-16-6-16-17V57c0-20 24-26 24-34z'/></clipPath>
+      <linearGradient id='wG' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#66d0ff'/><stop offset='1' stop-color='#1763d8'/></linearGradient></defs>
+      <g clip-path='url(#wClip)'><rect width='120' height='262' fill='#7db8ff' opacity='.18'/>
+        <g id='wLvl' style='transform:translateY(258px)'>
+          <path class='wv w2' d='M-120 8q15-9 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V300H-120z' fill='#8fdcff' opacity='.55'/>
+          <path class='wv' d='M-120 10q15-9 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V300H-120z' fill='url(#wG)'/>
+          <circle class='bb' cx='40' cy='120' r='4'/><circle class='bb b2' cx='70' cy='150' r='3'/><circle class='bb b3' cx='88' cy='100' r='4.5'/>
+        </g></g>
+      <path d='M44 10h32v13c0 8 24 14 24 34v184c0 11-8 17-16 17H36c-8 0-16-6-16-17V57c0-20 24-26 24-34z' fill='none' stroke='currentColor' stroke-width='7' stroke-linejoin='round'/>
+      <rect x='42' y='0' width='36' height='12' rx='4' fill='var(--acc)' stroke='currentColor' stroke-width='5'/>
+    </svg>
+    <span class='wtx'><b id='wFabPct'>0%</b><small id='wFabTx'>0 / 3000 ml</small></span>
+  </button>
+</div>
+<section id='scan' class='hid'><div class='w'>
   <h2>Food scanner</h2>
   <p class='sub'>Scan any barcode or search a food by name, in English or Arabic, to see its calories and macros. Nothing is saved.</p>
   <div class='cg'>
     <div class='card'>
       <div class='seg'><button type='button' id='sCam' aria-pressed='true'>📷 Scan barcode</button><button type='button' id='sTxt' aria-pressed='false'>🔎 Search by name</button></div>
       <div id='sCamBox'>
-        <div id='reader' style='width:100%'></div>
-        <div class='sbtns'><button type='button' class='b' id='sStart'>Scan with camera</button><button type='button' class='b alt hid' id='sStop'>Stop camera</button><label class='b alt' style='cursor:pointer'>Barcode from photo<input id='sFile' type='file' accept='image/*' capture='environment' class='hid'></label></div>
+        <div id='cmWrap' class='hid'><div id='cmView'><video id='cmVid' playsinline muted autoplay></video><span class='cmC tl'></span><span class='cmC tr'></span><span class='cmC bl'></span><span class='cmC br'></span><span class='cmLn'></span></div><p class='mut cmHint'>Point the camera at the barcode. It closes by itself when it reads it.</p></div>
+        <p id='cmMsg' class='cmMsg hid' role='alert'></p>
+        <div class='sbtns'><button type='button' class='b' id='sStart'>📷 Calculate your approximate calories with the camera</button><button type='button' class='b alt hid' id='sStop'>Stop camera</button><label class='b alt' style='cursor:pointer'>Barcode from photo<input id='sFile' type='file' accept='image/*' capture='environment' class='hid'></label></div>
         <div id='rf' style='position:absolute;left:-9999px;width:300px'></div>
         <label for='sCode' style='margin-top:14px'>Or type the barcode number</label>
         <div class='cf' style='margin-top:6px'><input id='sCode' type='text' inputmode='numeric' placeholder='e.g. 5449000000996'><button type='button' class='b' id='sGo'>Look up</button></div>
@@ -374,7 +480,8 @@ nav a:hover,.pl:hover{transform:translateY(-2px)}
       <div id='sTxtBox' class='hid'>
         <label for='sQ'>Food name (English or Arabic)</label>
         <div class='cf' style='margin-top:6px'><input id='sQ' type='text' placeholder='e.g. hummus, شاورما, rice' autocomplete='off'><button type='button' class='b' id='sFind'>Search</button></div>
-        <div class='fq'><button type='button'>Hummus</button><button type='button'>شاورما</button><button type='button'>Chicken breast</button><button type='button'>Rice</button><button type='button'>فلافل</button><button type='button'>Banana</button><button type='button'>كنافة</button><button type='button'>Egg</button></div>
+        <button type='button' class='b alt' id='sAll' aria-expanded='false' aria-controls='sAllBox' style='margin-top:12px;width:100%'>☰ See all foods</button>
+        <div id='sAllBox' class='hid'><div id='sCats' class='cats' role='group' aria-label='Food types'></div><div id='sList'></div></div>
       </div>
     </div>
     <div class='card' id='sOut'><p class='mut'>Results appear here.</p></div>
@@ -383,15 +490,28 @@ nav a:hover,.pl:hover{transform:translateY(-2px)}
 
 <section id='contact'><div class='w'>
   <h2>Contact us</h2>
-  <p class='sub'>Hi, welcome to Forge, made by Hadi. Please leave us a message and we will contact you.</p>
-  <div class='card' style='max-width:460px'>
-    <b>Forge by Hadi</b>
-    <p id='cNum' class='mut'></p>
-    <p><a class='b' id='cCall'>Call</a> <a class='b alt' id='cWa' target='_blank' rel='noopener'>WhatsApp</a></p>
-    <label>Your name<input id='cName' type='text' autocomplete='name'></label>
-    <label style='margin-top:10px'>Your message<textarea id='cMsg' rows='4' style='width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:4px;padding:10px;margin-top:3px'></textarea></label>
-    <p style='margin:12px 0 0'><button type='button' class='b' id='cSendMsg'>Send message on WhatsApp</button></p>
+  <p class='sub'>Hi, welcome to Forge, made by Hadi. Pick how you want to reach us, or leave a message.</p>
+  <div class='card ct'>
+    <div class='cth'><i>F</i><div><b>Forge by Hadi</b><p id='cNum' class='mut'></p></div></div>
+    <div class='ctl'><a class='b' id='cCall'><b>Call</b><small>Talk to us directly</small></a><a class='b alt' id='cWa' target='_blank' rel='noopener'><b>WhatsApp</b><small>Chat with us</small></a></div>
+    <p class='mut' style='margin:16px 0 6px'>What is it about?</p>
+    <div class='wq' id='cTopic'><button type='button'>Question</button><button type='button'>Feedback</button><button type='button'>Training plan</button><button type='button'>Problem</button></div>
+    <label style='margin-top:14px'>Your name<input id='cName' type='text' autocomplete='name' placeholder='Your name'></label>
+    <label style='margin-top:10px'>Your message<textarea id='cMsg' rows='4' placeholder='Write your message here'></textarea></label>
+    <p style='margin:14px 0 0'><button type='button' class='b' id='cSendMsg' style='width:100%'>Send message on WhatsApp</button></p>
     <p id='cNote' class='mut' style='font-size:.9rem'></p>
+  </div>
+</div></section>
+<section id='rate' class='hid'><div class='w'>
+  <h2>Rate us</h2>
+  <p class='sub'>How do you like Forge? Tap the stars to give your rating.</p>
+  <div class='card ct' style='text-align:center'>
+    <div id='rStars' role='radiogroup' aria-label='Your rating'><button type='button' data-v='1' aria-label='1 star'>★</button><button type='button' data-v='2' aria-label='2 stars'>★</button><button type='button' data-v='3' aria-label='3 stars'>★</button><button type='button' data-v='4' aria-label='4 stars'>★</button><button type='button' data-v='5' aria-label='5 stars'>★</button></div>
+    <p id='rTxt' class='mut'>Tap a star to rate.</p>
+    <div id='rCom' class='rcom'><p class='mut'>Loading ratings…</p></div>
+    <label style='text-align:left'>Tell us more (optional)<textarea id='rMsg' rows='3' placeholder='What did you like or want improved?'></textarea></label>
+    <p style='margin:14px 0 0'><button type='button' class='b' id='rSend' style='width:100%'>Send rating on WhatsApp</button></p>
+    <p id='rNote' class='mut' style='font-size:.9rem'></p>
   </div>
 </div></section>
 </main>
@@ -639,7 +759,7 @@ botText('Hi! I’m Gym AI. Type any exercise name and I’ll explain how to do i
 if(PHONE){$('cNum').textContent='+971 50 268 7009';$('cCall').href='tel:+'+PHONE;$('cWa').href='https://wa.me/'+PHONE}else{$('cNum').textContent='Contact details coming soon.';$('cCall').classList.add('hid');$('cWa').classList.add('hid')}
 $('cSendMsg').onclick=function(){var n=$('cName').value.trim(),m=$('cMsg').value.trim();if(!m){$('cMsg').focus();return}
  if(!PHONE){$('cNote').textContent='Messaging will be available soon.';return}
- window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent('Hi, I’m '+(n||'a visitor')+'. '+m),'_blank')};
+ window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent('📩 New message from a client on your website (Forge by Hadi)\nName: '+(n||'Visitor')+'\n\n'+m),'_blank')};
 
 var TIP={chest:'Keep your shoulder blades pulled back and add reps or weight slowly each week.',back:'Start every rep by pulling with your elbows, not your hands.',shoulder:'Use lighter weight than you think and keep every rep controlled.',legs:'Use a full range of motion and control the way down.',arms:'Keep your elbows still and squeeze at the end of every rep.',core:'Breathe steadily and keep your ribs down.'};
 function tbl(d,head,rows){var w=document.createElement('div'),t=document.createElement('table'),h=t.insertRow();w.className='tw';head.forEach(function(c){var th=document.createElement('th');th.textContent=c;h.appendChild(th)});rows.forEach(function(r){var tr=t.insertRow();r.forEach(function(c){tr.insertCell().textContent=c})});w.appendChild(t);d.appendChild(w)}
@@ -661,7 +781,7 @@ function planOld(q){if(!/plan|program|schedule|routine|split|table|جدول|بر
  tbl(d,['Day','Focus','Exercises (sets × reps)'],rows);
  var t=document.createElement('p');t.className='mut';t.textContent='Add weight or reps each week and rest 2–3 minutes between heavy sets. Ask me about any exercise for the steps.';d.appendChild(t);cLog.scrollTop=cLog.scrollHeight;return true}
 
-var PG={calc:['calc'],tracker:['tracker'],training:['programs','exercises'],ai:['ai'],contact:['contact'],scan:['scan'],weights:['weights']};
+var PG={calc:['calc'],tracker:['tracker'],training:['programs','exercises'],ai:['ai'],contact:['contact'],rate:['rate'],weights:['weights']};
 function route(){if(scn)stopCam();var h=(location.hash||'#calc').slice(1);if(!PG[h])h='calc';
  Object.keys(PG).forEach(function(k){PG[k].forEach(function(id){$(id).classList.toggle('hid',k!==h)})});
  PG[h].forEach(function(id){if(id==='ai')return;var el=$(id);el.classList.remove('pgGo');el.querySelectorAll('h1,h2').forEach(function(t){if(!t.querySelector('.aiSp')){var sp=document.createElement('span');sp.className='aiSp';sp.setAttribute('aria-hidden','true');sp.textContent='✦';t.appendChild(sp)}});el.querySelectorAll('.card,.mc,.ph,.pcube,.chips button,.seg button').forEach(function(c,n){c.style.setProperty('--i',Math.min(n,14))});void el.offsetWidth;el.classList.add('pgGo')});
@@ -703,117 +823,227 @@ function showFood(p){var n=p.nutriments||{},k=kc(n),d=document.createElement('di
  var l=document.createElement('label'),i=document.createElement('input'),o=document.createElement('p');l.style.marginTop='12px';l.textContent='How many grams are you eating?';i.type='number';i.value=phoG||'100';i.min='0';l.appendChild(i);o.style.fontWeight='700';
  function up(){var g=parseFloat(i.value)||0;o.textContent=k===null?'':Math.round(k*g/100)+' kcal for '+g+' g'}i.addEventListener('input',up);up();d.appendChild(l);d.appendChild(o);
  var w=document.createElement('p');w.className='mut';w.style.fontSize='.85rem';w.textContent=p.loc?'Typical values per 100 g, ready to eat. Nothing is saved.':'Approximate values from Open Food Facts. Nothing is saved.';d.appendChild(w);put(d)}
-var LF=`Chicken breast cooked|دجاج,صدر دجاج,صدور دجاج,فراخ|165|31|0|3.6
-Chicken thigh cooked|فخذ دجاج,افخاذ دجاج|209|26|0|11
-Grilled chicken|دجاج مشوي|170|29|0|5
-Fried chicken|دجاج مقلي,بروستد,بروست|290|24|10|17
-Shish tawook|شيش طاووق|150|23|2|5
-Chicken shawarma|شاورما دجاج,شاورما|215|20|6|12
-Beef shawarma|شاورما لحم|250|19|5|17
-Beef steak cooked|ستيك,لحم بقر|250|26|0|15
-Ground beef cooked|لحم مفروم|250|26|0|15
-Kofta kebab|كفتة,كباب|240|18|4|17
-Lamb cooked|لحم غنم,لحم خروف,لحم ضان|294|25|0|21
-Turkey breast|ديك رومي,صدر رومي|135|30|0|1
-Tuna canned in water|تونة,تونا|116|26|0|1
-Salmon cooked|سلمون,سالمون|208|20|0|13
-White fish cooked|سمك,سمك مشوي|120|23|0|3
-Shrimp cooked|جمبري,روبيان,قمبري|99|24|0.2|0.3
-Egg boiled|بيض,بيضة,بيض مسلوق|155|13|1.1|11
-Egg white|بياض بيض|52|11|0.7|0.2
-Omelette|عجة,اومليت|154|11|0.6|12
-Shakshuka|شكشوكة|110|6|7|7
-Foul medames|فول,فول مدمس|110|7|19|0.5
-Hummus|حمص,حمص بطحينة|166|8|14|10
-Chickpeas cooked|حمص حب,حمص مسلوق|164|9|27|2.6
-Falafel|فلافل|333|13|32|18
-Baba ganoush|بابا غنوج,متبل|110|2|7|9
-Tabbouleh|تبولة|90|2|9|6
-Fattoush|فتوش|85|2|10|4
-Mujaddara|مجدرة|150|6|25|3
-Lentils cooked|عدس|116|9|20|0.4
-Kidney beans cooked|فاصوليا,لوبيا|127|9|23|0.5
-Stuffed grape leaves|ورق عنب,ورق دوالي|150|3|22|6
-Kibbeh|كبة|230|11|20|12
-Spinach fatayer|فطاير,فطاير سبانخ|250|7|33|10
-Manakish zaatar|مناقيش,منقوشة,مناقيش زعتر|290|8|40|11
-Samosa|سمبوسة,سمبوسك|262|6|27|15
-Mansaf|منسف|190|12|20|7
-Kabsa chicken|كبسة,مندي|180|11|22|5
-Maqluba|مقلوبة|165|8|20|6
-Biryani|برياني|170|8|23|5
-Koshari|كشري|165|5|30|3
-Molokhia|ملوخية|60|4|6|2
-White rice cooked|رز,ارز,رز ابيض|130|2.7|28|0.3
-Brown rice cooked|رز بني,ارز بني|123|2.7|26|1
-Pasta cooked|معكرونة,مكرونة,باستا|158|5.8|31|0.9
-White bread|خبز,خبز ابيض,توست|265|9|49|3.2
-Pita bread|خبز عربي,خبز بيتا|275|9|55|1.2
-Whole wheat bread|خبز اسمر,خبز قمح|247|13|41|3.4
-Samoon bread|صمون|270|9|52|2
-Oats dry|شوفان,اوتس|389|17|66|7
-Potato boiled|بطاطا,بطاطس,بطاطا مسلوقة|87|1.9|20|0.1
-French fries|بطاطا مقلية,فرايز,بطاطس مقلية|312|3.4|41|15
-Sweet potato baked|بطاطا حلوة|90|2|21|0.2
-Quinoa cooked|كينوا|120|4.4|21|1.9
-Corn|ذرة|96|3.4|21|1.5
-Banana|موز|89|1.1|23|0.3
-Apple|تفاح,تفاحة|52|0.3|14|0.2
-Orange|برتقال|47|0.9|12|0.1
-Dates|تمر,تمور,بلح|282|2.5|75|0.4
-Grapes|عنب|69|0.7|18|0.2
-Watermelon|بطيخ|30|0.6|8|0.2
-Strawberry|فراولة,فريز|32|0.7|8|0.3
-Mango|مانجو,مانجا|60|0.8|15|0.4
-Pomegranate|رمان|83|1.7|19|1.2
-Avocado|افوكادو|160|2|9|15
-Cucumber|خيار|15|0.7|3.6|0.1
-Tomato|بندورة,طماطم|18|0.9|3.9|0.2
-Carrot|جزر|41|0.9|10|0.2
-Broccoli|بروكلي|35|2.4|7|0.4
-Spinach|سبانخ|23|2.9|3.6|0.4
-Lettuce|خس|15|1.4|2.9|0.2
-Onion|بصل|40|1.1|9|0.1
-Olive oil|زيت زيتون,زيت|884|0|0|100
-Olives|زيتون|115|0.8|6|11
-Butter|زبدة|717|0.9|0.1|81
-Peanut butter|زبدة فول سوداني,زبدة الفول السوداني|588|25|20|50
-Tahini|طحينة|595|17|21|54
-Almonds|لوز|579|21|22|50
-Walnuts|جوز,عين جمل|654|15|14|65
-Pistachios|فستق,فستق حلبي|560|20|28|45
-Peanuts|فول سوداني,فستق عبيد|567|26|16|49
-Cashews|كاجو|553|18|30|44
-Whole milk|حليب|61|3.2|4.8|3.3
-Greek yogurt|زبادي,لبن,روب|59|10|3.6|0.4
-Labneh|لبنة|170|7|4|14
-Cheddar cheese|جبنة,جبن,جبنة شيدر|403|25|1.3|33
-Halloumi|حلوم,جبنة حلوم|321|21|2|25
-White cheese akkawi|جبنة بيضاء,عكاوي,نابلسي|265|17|2|21
-Cottage cheese|جبنة قريش,قريش|98|11|3.4|4.3
-Whey protein powder|واي,واي بروتين,بروتين|400|80|8|6
-Honey|عسل|304|0.3|82|0
-Sugar|سكر|387|0|100|0
-Dark chocolate|شوكولاتة,شوكولا|546|5|60|31
-Knafeh|كنافة|390|8|45|20
-Baklava|بقلاوة|430|6|45|25
-Basbousa|بسبوسة|350|4|55|13
-Maamoul|معمول|420|5|58|19
-Ice cream|بوظة,ايس كريم,آيس كريم|207|3.5|24|11
-Pizza|بيتزا|266|11|33|10
-Beef burger|برجر,همبرغر,همبرجر|295|17|24|14
-Hot dog|هوت دوج,نقانق|290|10|2|26
-Chicken sandwich|ساندوتش,سندويش,سندويش دجاج|240|15|25|8
-Cola|كولا,بيبسي,مشروب غازي|42|0|10.6|0
-Orange juice|عصير برتقال,عصير|45|0.7|10|0.2
-Coffee black|قهوة|1|0.1|0|0
-Tea|شاي|1|0|0.3|0
-Cornflakes|كورن فليكس|357|7|84|0.4
-Cake|كيك,كعكة|370|5|50|17
-Croissant|كرواسون|406|8|46|21
-Pancake|بان كيك|227|6|28|10
-Lentil soup|شوربة عدس|60|4|10|1
-Chicken soup|شوربة دجاج|35|3|3|1`.split('\n').map(function(r){var a=r.split('|');return {en:a[0],ar:a[1].split(',')[0],k:[nz(a[0])].concat(a[1].split(',').map(nz)),c:+a[2],p:+a[3],ch:+a[4],f:+a[5]}});
+var LF=`Chicken breast cooked|دجاج,صدر دجاج,صدور دجاج,فراخ|165|31|0|3.6|meat
+Chicken thigh cooked|فخذ دجاج,افخاذ دجاج|209|26|0|11|meat
+Grilled chicken|دجاج مشوي|170|29|0|5|meat
+Fried chicken|دجاج مقلي,بروستد,بروست|290|24|10|17|meat
+Shish tawook|شيش طاووق|150|23|2|5|meat
+Chicken shawarma|شاورما دجاج,شاورما|215|20|6|12|meat
+Beef shawarma|شاورما لحم|250|19|5|17|meat
+Beef steak cooked|ستيك,لحم بقر|250|26|0|15|meat
+Ground beef cooked|لحم مفروم|250|26|0|15|meat
+Kofta kebab|كفتة,كباب|240|18|4|17|meat
+Lamb cooked|لحم غنم,لحم خروف,لحم ضان|294|25|0|21|meat
+Turkey breast|ديك رومي,صدر رومي|135|30|0|1|meat
+Tuna canned in water|تونة,تونا|116|26|0|1|fish
+Salmon cooked|سلمون,سالمون|208|20|0|13|fish
+White fish cooked|سمك,سمك مشوي|120|23|0|3|fish
+Shrimp cooked|جمبري,روبيان,قمبري|99|24|0.2|0.3|fish
+Egg boiled|بيض,بيضة,بيض مسلوق|155|13|1.1|11|dairy
+Egg white|بياض بيض|52|11|0.7|0.2|dairy
+Omelette|عجة,اومليت|154|11|0.6|12|dairy
+Shakshuka|شكشوكة|110|6|7|7|arabic
+Foul medames|فول,فول مدمس|110|7|19|0.5|arabic
+Hummus|حمص,حمص بطحينة|166|8|14|10|legumes
+Chickpeas cooked|حمص حب,حمص مسلوق|164|9|27|2.6|legumes
+Falafel|فلافل|333|13|32|18|legumes
+Baba ganoush|بابا غنوج,متبل|110|2|7|9|arabic
+Tabbouleh|تبولة|90|2|9|6|arabic
+Fattoush|فتوش|85|2|10|4|arabic
+Mujaddara|مجدرة|150|6|25|3|arabic
+Lentils cooked|عدس|116|9|20|0.4|legumes
+Kidney beans cooked|فاصوليا,لوبيا|127|9|23|0.5|legumes
+Stuffed grape leaves|ورق عنب,ورق دوالي|150|3|22|6|arabic
+Kibbeh|كبة|230|11|20|12|arabic
+Spinach fatayer|فطاير,فطاير سبانخ|250|7|33|10|arabic
+Manakish zaatar|مناقيش,منقوشة,مناقيش زعتر|290|8|40|11|arabic
+Samosa|سمبوسة,سمبوسك|262|6|27|15|arabic
+Mansaf|منسف|190|12|20|7|arabic
+Kabsa chicken|كبسة,مندي|180|11|22|5|arabic
+Maqluba|مقلوبة|165|8|20|6|arabic
+Biryani|برياني|170|8|23|5|arabic
+Koshari|كشري|165|5|30|3|arabic
+Molokhia|ملوخية|60|4|6|2|arabic
+White rice cooked|رز,ارز,رز ابيض|130|2.7|28|0.3|grains
+Brown rice cooked|رز بني,ارز بني|123|2.7|26|1|grains
+Pasta cooked|معكرونة,مكرونة,باستا|158|5.8|31|0.9|grains
+White bread|خبز,خبز ابيض,توست|265|9|49|3.2|grains
+Pita bread|خبز عربي,خبز بيتا|275|9|55|1.2|grains
+Whole wheat bread|خبز اسمر,خبز قمح|247|13|41|3.4|grains
+Samoon bread|صمون|270|9|52|2|grains
+Oats dry|شوفان,اوتس|389|17|66|7|grains
+Potato boiled|بطاطا,بطاطس,بطاطا مسلوقة|87|1.9|20|0.1|veg
+French fries|بطاطا مقلية,فرايز,بطاطس مقلية|312|3.4|41|15|fast
+Sweet potato baked|بطاطا حلوة|90|2|21|0.2|veg
+Quinoa cooked|كينوا|120|4.4|21|1.9|grains
+Corn|ذرة|96|3.4|21|1.5|veg
+Banana|موز|89|1.1|23|0.3|fruit
+Apple|تفاح,تفاحة|52|0.3|14|0.2|fruit
+Orange|برتقال|47|0.9|12|0.1|fruit
+Dates|تمر,تمور,بلح|282|2.5|75|0.4|fruit
+Grapes|عنب|69|0.7|18|0.2|fruit
+Watermelon|بطيخ|30|0.6|8|0.2|fruit
+Strawberry|فراولة,فريز|32|0.7|8|0.3|fruit
+Mango|مانجو,مانجا|60|0.8|15|0.4|fruit
+Pomegranate|رمان|83|1.7|19|1.2|fruit
+Avocado|افوكادو|160|2|9|15|fruit
+Cucumber|خيار|15|0.7|3.6|0.1|veg
+Tomato|بندورة,طماطم|18|0.9|3.9|0.2|veg
+Carrot|جزر|41|0.9|10|0.2|veg
+Broccoli|بروكلي|35|2.4|7|0.4|veg
+Spinach|سبانخ|23|2.9|3.6|0.4|veg
+Lettuce|خس|15|1.4|2.9|0.2|veg
+Onion|بصل|40|1.1|9|0.1|veg
+Olive oil|زيت زيتون,زيت|884|0|0|100|nuts
+Olives|زيتون|115|0.8|6|11|nuts
+Butter|زبدة|717|0.9|0.1|81|nuts
+Peanut butter|زبدة فول سوداني,زبدة الفول السوداني|588|25|20|50|nuts
+Tahini|طحينة|595|17|21|54|nuts
+Almonds|لوز|579|21|22|50|nuts
+Walnuts|جوز,عين جمل|654|15|14|65|nuts
+Pistachios|فستق,فستق حلبي|560|20|28|45|nuts
+Peanuts|فول سوداني,فستق عبيد|567|26|16|49|nuts
+Cashews|كاجو|553|18|30|44|nuts
+Whole milk|حليب|61|3.2|4.8|3.3|dairy
+Greek yogurt|زبادي,لبن,روب|59|10|3.6|0.4|dairy
+Labneh|لبنة|170|7|4|14|dairy
+Cheddar cheese|جبنة,جبن,جبنة شيدر|403|25|1.3|33|dairy
+Halloumi|حلوم,جبنة حلوم|321|21|2|25|dairy
+White cheese akkawi|جبنة بيضاء,عكاوي,نابلسي|265|17|2|21|dairy
+Cottage cheese|جبنة قريش,قريش|98|11|3.4|4.3|dairy
+Whey protein powder|واي,واي بروتين,بروتين|400|80|8|6|other
+Honey|عسل|304|0.3|82|0|sweets
+Sugar|سكر|387|0|100|0|sweets
+Dark chocolate|شوكولاتة,شوكولا|546|5|60|31|sweets
+Knafeh|كنافة|390|8|45|20|sweets
+Baklava|بقلاوة|430|6|45|25|sweets
+Basbousa|بسبوسة|350|4|55|13|sweets
+Maamoul|معمول|420|5|58|19|sweets
+Ice cream|بوظة,ايس كريم,آيس كريم|207|3.5|24|11|sweets
+Pizza|بيتزا|266|11|33|10|fast
+Beef burger|برجر,همبرغر,همبرجر|295|17|24|14|fast
+Hot dog|هوت دوج,نقانق|290|10|2|26|fast
+Chicken sandwich|ساندوتش,سندويش,سندويش دجاج|240|15|25|8|fast
+Cola|كولا,بيبسي,مشروب غازي|42|0|10.6|0|drinks
+Orange juice|عصير برتقال,عصير|45|0.7|10|0.2|drinks
+Coffee black|قهوة|1|0.1|0|0|drinks
+Tea|شاي|1|0|0.3|0|drinks
+Cornflakes|كورن فليكس|357|7|84|0.4|grains
+Cake|كيك,كعكة|370|5|50|17|sweets
+Croissant|كرواسون|406|8|46|21|sweets
+Pancake|بان كيك|227|6|28|10|sweets
+Lentil soup|شوربة عدس|60|4|10|1|arabic
+Chicken soup|شوربة دجاج|35|3|3|1|arabic
+Chicken liver cooked|كبدة دجاج|167|24|0.9|6.5|meat
+Beef liver cooked|كبدة,كبدة بقر|175|27|4|5|meat
+Chicken wings cooked|اجنحة دجاج,جوانح|254|27|0|16|meat
+Minced chicken cooked|دجاج مفروم|185|27|0|8|meat
+Lamb chops grilled|ريش غنم,ريش|282|25|0|20|meat
+Beef sausage|سجق,سجق لحم|300|13|3|26|meat
+Mortadella|مرتديلا|311|15|3|27|meat
+Beef bacon cooked|لحم مقدد,بيكون|541|37|1.4|42|meat
+Sardines canned|سردين|208|25|0|11|fish
+Tilapia cooked|بلطي,سمك بلطي|128|26|0|2.7|fish
+Sea bass cooked|قاروس,سي باس|124|24|0|2.6|fish
+Fried fish fillet|سمك مقلي|232|18|9|14|fish
+Crab cooked|سلطعون,كابوريا|97|19|0|1.5|fish
+Calamari fried|كاليماري,حبار|175|18|8|7|fish
+Fried egg|بيض مقلي|196|14|0.8|15|dairy
+Scrambled eggs|بيض مخفوق,بيض مقلي مخفوق|149|10|1.6|11|dairy
+Skim milk|حليب خالي الدسم,حليب قليل الدسم|34|3.4|5|0.1|dairy
+Plain yogurt|زبادي عادي|61|3.5|4.7|3.3|dairy
+Mozzarella|موزاريلا|280|28|3.1|17|dairy
+Feta cheese|فيتا,جبنة فيتا|264|14|4|21|dairy
+Cream cheese|جبنة كريمية,جبنة كريم,فيلادلفيا|342|6|4|34|dairy
+Ayran|عيران|37|1.7|2.5|1.9|dairy
+Processed cheese triangle|جبنة مثلثات,كيري|250|10|6|20|dairy
+Fatteh|فتة|180|8|18|9|arabic
+Musakhan|مسخن|220|14|20|10|arabic
+Stuffed zucchini mahshi|محشي,كوسا محشي|140|6|17|5|arabic
+Lahm bi ajeen|لحم بعجين,صفيحة|270|11|30|11|arabic
+Okra stew|بامية,بامية باللحم|75|3|8|3.5|arabic
+Freekeh cooked|فريكة|130|5|27|0.9|grains
+Bulgur cooked|برغل|83|3|19|0.2|grains
+Couscous cooked|كسكسي|112|3.8|23|0.2|grains
+Granola|جرانولا|471|10|64|20|grains
+Tortilla wrap|خبز تورتيلا,تورتيلا|312|8|52|8|grains
+Baguette|باغيت,خبز فرنسي|270|9|56|1.2|grains
+Rice cakes|رقائق رز,كعك الرز|387|8|82|3|grains
+Pineapple|اناناس|50|0.5|13|0.1|fruit
+Peach|خوخ,دراق|39|0.9|10|0.3|fruit
+Pear|كمثرى,اجاص|57|0.4|15|0.1|fruit
+Kiwi|كيوي|61|1.1|15|0.5|fruit
+Cherries|كرز|63|1.1|16|0.2|fruit
+Fresh figs|تين|74|0.8|19|0.3|fruit
+Apricot|مشمش|48|1.4|11|0.4|fruit
+Plum|برقوق|46|0.7|11|0.3|fruit
+Cantaloupe|شمام,كنتالوب|34|0.8|8|0.2|fruit
+Lemon|ليمون|29|1.1|9|0.3|fruit
+Blueberries|توت ازرق,بلوبيري|57|0.7|14|0.3|fruit
+Raisins|زبيب|299|3.1|79|0.5|fruit
+Dried apricots|قمر الدين,مشمش مجفف|241|3.4|63|0.5|fruit
+Grapefruit|جريب فروت,غريب فروت|42|0.8|11|0.1|fruit
+Clementine|يوسفي,كلمنتينا|47|0.9|12|0.2|fruit
+Guava|جوافة|68|2.6|14|1|fruit
+Zucchini|كوسا|17|1.2|3.1|0.3|veg
+Eggplant|باذنجان|25|1|6|0.2|veg
+Bell pepper|فلفل حلو,فليفلة|31|1|6|0.3|veg
+Cauliflower|قرنبيط,زهرة|25|1.9|5|0.3|veg
+Cabbage|ملفوف,كرنب|25|1.3|6|0.1|veg
+Mushrooms|فطر,مشروم|22|3.1|3.3|0.3|veg
+Green beans|فاصوليا خضراء,لوبيا خضراء|31|1.8|7|0.2|veg
+Green peas|بازلاء,بازيلا|81|5.4|14|0.4|veg
+Okra|بامية نيئة|33|1.9|7|0.2|veg
+Beetroot|شمندر,بنجر|43|1.6|10|0.2|veg
+Garlic|ثوم|149|6.4|33|0.5|veg
+Pumpkin|قرع,يقطين|26|1|6.5|0.1|veg
+Radish|فجل|16|0.7|3.4|0.1|veg
+Celery|كرفس|14|0.7|3|0.2|veg
+Parsley|بقدونس,معدنوس|36|3|6|0.8|veg
+Green salad|سلطة خضراء,سلطة|20|1|4|0.2|veg
+Mashed potato|بطاطا مهروسة,بطاطس مهروسة|113|2|17|4.2|veg
+Black beans cooked|فاصوليا سوداء|132|9|24|0.5|legumes
+White beans cooked|فاصوليا بيضاء|139|9.7|25|0.4|legumes
+Edamame|ادامامي|121|12|9|5|legumes
+Tofu|توفو,جبنة صويا|76|8|1.9|4.8|legumes
+Hazelnuts|بندق|628|15|17|61|nuts
+Sunflower seeds|بزر عباد الشمس,بزر|584|21|20|51|nuts
+Pumpkin seeds|بزر قرع,بزر كوسا|559|30|11|49|nuts
+Chia seeds|بذور الشيا,شيا|486|17|42|31|nuts
+Flaxseed|بذور الكتان,كتان|534|18|29|42|nuts
+Sesame seeds|سمسم|573|18|23|50|nuts
+Coconut oil|زيت جوز الهند|862|0|0|100|nuts
+Chocolate hazelnut spread|نوتيلا,شوكولاتة للدهن|539|6.3|57.5|31|nuts
+Jam|مربى|250|0.4|65|0.1|nuts
+Mayonnaise|مايونيز|680|1|0.6|75|nuts
+Ketchup|كاتشب|101|1|27|0.1|nuts
+Milk chocolate|شوكولاتة بالحليب|535|7.7|59|30|sweets
+Donut|دونات,دونت|452|4.9|51|25|sweets
+Brownie|براوني|466|6|56|25|sweets
+Cookies|بسكويت,كوكيز|480|5|65|22|sweets
+Halva|حلاوة,حلاوة طحينية|516|12.5|55|29|sweets
+Rice pudding|رز بحليب|130|3|22|3.3|sweets
+Gummy candy|جلي,حلوى,علكة|343|6.9|77|0.1|sweets
+Cheesecake|تشيز كيك|321|5.5|26|23|sweets
+Waffle|وافل|291|8|33|14|sweets
+Cheeseburger|تشيز برجر|303|15|30|13|fast
+Chicken burger|برجر دجاج|250|14|24|11|fast
+Chicken nuggets|ناجتس,دجاج ناجتس|296|15|18|18|fast
+Potato chips|شيبس,رقائق بطاطا|536|7|53|34|fast
+Popcorn|فشار,بوشار|387|13|78|4.5|fast
+Onion rings|حلقات بصل|411|4.4|38|27|fast
+Taco|تاكو|226|9|20|12|fast
+Protein bar|بروتين بار,لوح بروتين|380|33|35|12|fast
+Energy drink|مشروب طاقة,ريد بول|45|0|11|0|drinks
+Apple juice|عصير تفاح|46|0.1|11|0.1|drinks
+Lemonade|ليموناضة,عصير ليمون|40|0.1|10.4|0|drinks
+Latte|لاتيه|54|3|5|2.2|drinks
+Cappuccino|كابتشينو|40|2.2|4|1.7|drinks
+Milkshake|ميلك شيك|112|3.2|19|2.8|drinks
+Coconut water|ماء جوز الهند|19|0.7|3.7|0.2|drinks
+Chocolate milk|حليب شوكولاتة|83|3.4|10.3|3.4|drinks
+Sports drink|مشروب رياضي|26|0|6|0|drinks
+Diet cola|كولا دايت|0|0|0|0|drinks`.split('\n').map(function(r){var a=r.split('|');return {en:a[0],ar:a[1].split(',')[0],k:[nz(a[0])].concat(a[1].split(',').map(nz)),c:+a[2],p:+a[3],ch:+a[4],f:+a[5],cat:a[6]||"other"}});
 function toP(f){return {product_name:f.en+' · '+f.ar,nutriments:{'energy-kcal_100g':f.c,'proteins_100g':f.p,'carbohydrates_100g':f.ch,'fat_100g':f.f},loc:1}}
 function localFoods(q){var t=nz(q).trim();if(!t)return [];function run(t){var r=[];LF.forEach(function(f){var sc=0;f.k.forEach(function(a){if(a===t)sc=Math.max(sc,3);else if(a.indexOf(t)===0)sc=Math.max(sc,2);else if(a.indexOf(t)>=0||(a.length>2&&t.indexOf(a)>=0))sc=Math.max(sc,1)});if(sc)r.push([sc,f])});r.sort(function(a,b){return b[0]-a[0]});return r.map(function(x){return x[1]})}
  var r=run(t);if(!r.length&&t.indexOf(' ')>0){t.split(' ').forEach(function(w){if(w.length>2)run(w).forEach(function(f){if(r.indexOf(f)<0)r.push(f)})})}return r}
@@ -825,12 +1055,51 @@ var fqn=0;
 function findFood(q,keep){q=q.trim();if(!q)return;if(!keep)phoG=null;var me=++fqn,Lc=localFoods(q).slice(0,12).map(toP);if(Lc.length)foodList(Lc,'Searching more foods online…');else smsg('Searching…');
  ft('https://world.openfoodfacts.org/cgi/search.pl?search_terms='+encodeURIComponent(q)+'&search_simple=1&action=process&json=1&page_size=12&fields=product_name,brands,nutriments').then(function(j){if(me!==fqn)return;var O=(j.products||[]).filter(function(p){return p.product_name&&kc(p.nutriments)!==null}).slice(0,8),all=Lc.concat(O);if(!all.length){smsg('No results. Try another name.');return}foodList(all,'')}).catch(function(){if(me!==fqn)return;if(Lc.length)foodList(Lc,'Online search is unavailable, showing built-in foods.');else smsg('No built-in match, and the online database could not be reached.')})}
 var sqT=0;$('sQ').addEventListener('input',function(){clearTimeout(sqT);var v=this.value.trim();sqT=setTimeout(function(){if(v.length<2)return;var L=localFoods(v).slice(0,12).map(toP);if(L.length){fqn++;foodList(L,'Press Search to also look online.')}},250)});
-document.querySelectorAll('.fq button').forEach(function(b){b.onclick=function(){$('sQ').value=b.textContent;findFood(b.textContent)}});
-function stopCam(){var c=scn;scn=null;if(c){try{c.stop().then(function(){try{c.clear()}catch(e){}}).catch(function(){})}catch(e){}}$('sStop').classList.add('hid');$('sStart').classList.remove('hid')}
-$('sStart').onclick=function(){if(typeof Html5Qrcode==='undefined'){smsg('The camera scanner could not load. Type the barcode number instead.');return}
- scn=new Html5Qrcode('reader',bcfg());$('sStart').classList.add('hid');$('sStop').classList.remove('hid');
- scn.start({facingMode:'environment'},{fps:10,qrbox:{width:260,height:140}},function(t){stopCam();$('sCode').value=t;lookup(t)},function(){}).catch(function(){smsg('Could not open the camera. Allow camera access or type the barcode number.');stopCam()})};
+
+var cm={bd:undefined,hq:null,t:0},cvs=document.createElement('canvas'),cc=cvs.getContext('2d');
+function camMsg(t){var m=$('cmMsg');m.textContent=t||'';m.classList.toggle('hid',!t);if(t)m.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function stopCam(){var st=scn;scn=null;clearTimeout(cm.t);if(st&&st.getTracks)st.getTracks().forEach(function(t){try{t.stop()}catch(e){}});var v=$('cmVid');try{v.pause()}catch(e){}v.srcObject=null;$('cmWrap').classList.add('hid');$('sStop').classList.add('hid');$('sStart').classList.remove('hid')}
+function camErr(e){var n=e&&e.name,t;
+ if(!window.isSecureContext)t='The camera only works on a secure page (https). Open this app from its https link, not from a local file.';
+ else if(n==='NotAllowedError'||n==='SecurityError')t='Camera access is blocked. Allow the camera for this site in your browser settings, then try again.';
+ else if(n==='NotFoundError'||n==='OverconstrainedError')t='No camera was found on this device.';
+ else if(n==='NotReadableError')t='The camera is being used by another app. Close it and try again.';
+ else t='The camera could not start.';
+ camMsg(t+' You can still use “Barcode from photo” or type the number.')}
+function found(t){stopCam();try{if(navigator.vibrate)navigator.vibrate(80)}catch(e){}$('sCode').value=t;lookup(t);setTimeout(function(){$('sOut').scrollIntoView({behavior:'smooth',block:'center'})},80)}
+function getBD(){if(cm.bd!==undefined)return cm.bd;cm.bd=null;try{if('BarcodeDetector' in window)cm.bd=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','qr_code']})}catch(e){}return cm.bd}
+function camLoop(st){if(scn!==st)return;var v=$('cmVid');
+ function next(){setTimeout(function(){camLoop(st)},180)}
+ if(v.readyState<2||!v.videoWidth){setTimeout(function(){camLoop(st)},150);return}
+ var s=Math.min(v.videoWidth,v.videoHeight),o=Math.min(s,640);cvs.width=o;cvs.height=o;cc.drawImage(v,(v.videoWidth-s)/2,(v.videoHeight-s)/2,s,s,0,0,o,o);
+ function hit(t){if(scn===st&&t)found(t)}
+ var bd=getBD();
+ if(bd){bd.detect(cvs).then(function(r){if(r&&r.length&&r[0].rawValue)hit(r[0].rawValue);else next()}).catch(function(){cm.bd=null;next()});return}
+ if(typeof Html5Qrcode==='undefined'){stopCam();camMsg('Live scanning is not supported in this browser. Use “Barcode from photo” or type the number.');return}
+ if(!cm.hq)cm.hq=new Html5Qrcode('rf',bcfg());
+ cvs.toBlob(function(b){if(!b){next();return}cm.hq.scanFile(new File([b],'f.jpg',{type:'image/jpeg'}),false).then(hit).catch(next)},'image/jpeg',.85)}
+$('sStart').onclick=function(){camMsg('');
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camErr({});return}
+ $('sStart').classList.add('hid');$('sStop').classList.remove('hid');
+ navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}}).then(function(st){
+  var v=$('cmVid');scn=st;v.muted=true;v.srcObject=st;$('cmWrap').classList.remove('hid');
+  try{var tr=st.getVideoTracks()[0],cp=tr.getCapabilities&&tr.getCapabilities();if(cp&&cp.focusMode&&cp.focusMode.indexOf('continuous')>=0)tr.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(function(){})}catch(e){}
+  var pl=v.play();if(pl&&pl.catch)pl.catch(function(){});
+  $('cmWrap').scrollIntoView({behavior:'smooth',block:'center'});
+  cm.t=setTimeout(function(){if(scn===st&&!v.videoWidth){stopCam();camMsg('The camera did not start. Try again, or use “Barcode from photo”.')}},10000);
+  camLoop(st)}).catch(function(e){stopCam();camErr(e)})};
+document.addEventListener('visibilitychange',function(){if(document.hidden&&scn)stopCam()});
 $('sStop').onclick=stopCam;$('sGo').onclick=function(){lookup($('sCode').value)};$('sFind').onclick=function(){findFood($('sQ').value)};
+
+var CATS=[['meat','🍗','Meat & Poultry'],['fish','🐟','Fish & Seafood'],['dairy','🥚','Eggs & Dairy'],['arabic','🥙','Arabic Dishes'],['legumes','🫘','Legumes & Dips'],['grains','🍞','Bread, Rice & Grains'],['fruit','🍎','Fruits'],['veg','🥦','Vegetables'],['nuts','🥜','Nuts, Oils & Spreads'],['sweets','🍰','Sweets & Desserts'],['fast','🍔','Fast Food & Snacks'],['drinks','🥤','Drinks'],['other','🥄','Other']],allCat='all',allOn=false;
+function renderAll(){var ls=$('sList');ls.innerHTML='';
+ CATS.forEach(function(c){if(allCat!=='all'&&allCat!==c[0])return;var it=LF.filter(function(f){return f.cat===c[0]}).sort(function(a,b){return a.en<b.en?-1:1});if(!it.length)return;
+  var h=document.createElement('div');h.className='sH';h.textContent=c[1]+' '+c[2]+' · '+it.length;ls.appendChild(h);
+  it.forEach(function(f){var b=document.createElement('button'),a=document.createElement('b'),k=document.createElement('span');b.type='button';b.className='opt sIt';a.textContent=f.en+' · '+f.ar;k.textContent=f.c+' kcal';b.appendChild(a);b.appendChild(k);b.onclick=function(){showFood(toP(f));$('sOut').scrollIntoView({behavior:'smooth',block:'center'})};ls.appendChild(b)})});
+ ls.scrollTop=0}
+function buildCats(){var w=$('sCats');w.innerHTML='';[['all','☰','All ('+LF.length+')']].concat(CATS.map(function(c){return [c[0],c[1],c[2]]})).forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c[1]+' '+c[2];b.setAttribute('aria-pressed',c[0]===allCat);b.onclick=function(){allCat=c[0];Array.prototype.forEach.call(w.children,function(x){x.setAttribute('aria-pressed',x===b)});renderAll()};w.appendChild(b)})}
+$('sAll').textContent='☰ See all foods ('+LF.length+')';
+$('sAll').onclick=function(){allOn=!allOn;$('sAllBox').classList.toggle('hid',!allOn);this.setAttribute('aria-expanded',allOn);this.textContent=allOn?'✕ Hide the list':'☰ See all foods ('+LF.length+')';if(allOn){buildCats();renderAll();$('sAllBox').scrollIntoView({behavior:'smooth',block:'nearest'})}};
 $('sCode').addEventListener('keydown',function(e){if(e.key==='Enter')lookup($('sCode').value)});$('sQ').addEventListener('keydown',function(e){if(e.key==='Enter')findFood($('sQ').value)});
 function stabOld(c){$('sCam').setAttribute('aria-pressed',c);$('sTxt').setAttribute('aria-pressed',!c);$('sCamBox').classList.toggle('hid',!c);$('sTxtBox').classList.toggle('hid',c);if(!c&&scn)stopCam()}
 $('sCam').onclick=function(){stab(true)};$('sTxt').onclick=function(){stab(false)};
@@ -889,7 +1158,7 @@ function wordAt(x,y){var n=null,o=0;
  if(!n||n.nodeType!==3)return '';
  var t=n.nodeValue,a=o,b=o;while(a>0&&/[A-Za-z’'-]/.test(t.charAt(a-1)))a--;while(b<t.length&&/[A-Za-z’'-]/.test(t.charAt(b)))b++;
  var w=t.slice(a,b).toLowerCase();return w.length<2?'':w}
-var trTog=document.createElement('button');trTog.type='button';trTog.id='trTog';trTog.setAttribute('aria-pressed','false');trTog.textContent='ع';trTog.title='ترجمة الكلمات · Translate words';trTog.setAttribute('aria-label','Translate words to Arabic');var hw=document.querySelector('header .w'),cb=hw.querySelector('.cbtn');hw.insertBefore(trTog,cb);
+var trTog=document.createElement('button');trTog.type='button';trTog.id='trTog';trTog.setAttribute('aria-pressed','false');trTog.textContent='ع';trTog.title='ترجمة الكلمات · Translate words';trTog.setAttribute('aria-label','Translate words to Arabic');var hw=document.querySelector('header .w'),cb=hw.querySelector('.thw');hw.insertBefore(trTog,cb);
 trTog.onclick=function(e){e.stopPropagation();trMode=!trMode;trTog.setAttribute('aria-pressed',trMode);document.body.classList.toggle('trOn',trMode);
  if(trMode)showTr('Translate','اضغط على أي كلمة إنجليزية');else{var b=$('trb');if(b)b.classList.remove('show')}};
 document.addEventListener('click',function(e){
@@ -1062,6 +1331,44 @@ function wRun(pi){var P=WS.progs[pi],A=$('wApp');A.textContent='';clearInterval(
 wHome();
 ld();if(T&&(!T.entries||!T.days||!T.start))T=null;render();
 })();
+
+(function(){var $=function(i){return document.getElementById(i)},K='forge-water',st={goal:3000,day:'',log:[]};function td(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+try{var r=JSON.parse(localStorage.getItem(K)||'null');if(r){st.goal=[2000,3000,5000].indexOf(+r.goal)>=0?+r.goal:3000;if(r.day===td())st.log=r.log||[]}}catch(e){}st.day=td();
+function sv(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function sum(){return st.log.reduce(function(a,b){return a+b},0)}
+function draw(){var t=sum(),f=Math.min(1,t/st.goal),y=258-f*(258-36),pc=Math.round(t/st.goal*100);$('wLvl').style.transform='translateY('+y+'px)';$('wNow').textContent=t;$('wTot').textContent=st.goal;$('wFabPct').textContent=pc+'%';$('wFabTx').textContent=t+' / '+st.goal+' ml';
+ $('wLeft').textContent=t>=st.goal?'You went '+(t-st.goal)+' ml over your goal.':(st.goal-t)+' ml to go.';
+ $('wMsg').textContent=pc>=100?'Goal reached! Great job.':pc>=75?'Almost there, keep going!':pc>=50?'Halfway done, nice pace.':pc>0?'Good start, keep sipping.':'Add what you drink and the bottle fills up.';
+ document.querySelectorAll('#wSz button').forEach(function(b){b.setAttribute('aria-pressed',+b.textContent===st.goal)});
+ var L=$('wLog');L.textContent='';if(st.log.length){var d=document.createElement('div');d.className='wlg';st.log.forEach(function(v){var s=document.createElement('span');s.textContent='+'+v;d.appendChild(s)});L.appendChild(d)}}
+function boom(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;var c=document.createElement('div');c.className='cfx';var Z=['💧','⭐','●','■','▲','✦','♥'],C=['#2db7ff','#ffd23f','#ff5c8a','#6dff9a','#a78bfa','#ff9f43'];for(var i=0;i<56;i++){var p=document.createElement('span');p.textContent=Z[i%Z.length];p.style.cssText='left:'+(Math.random()*100)+'%;color:'+C[i%C.length]+';font-size:'+(14+Math.random()*20)+'px;animation-delay:'+(Math.random()*.7)+'s;animation-duration:'+(2.2+Math.random()*1.6)+'s;--dx:'+((Math.random()-.5)*240)+'px;--rt:'+((Math.random()-.5)*900)+'deg';c.appendChild(p)}var m=document.createElement('div');m.className='cfm';m.textContent='Goal reached! 💧';c.appendChild(m);var w=document.createElement('div');w.className='cfw';c.appendChild(w);var fb=$('wFab').getBoundingClientRect(),ox=fb.left+fb.width/2,oy=fb.top+fb.height/2;for(var k=0;k<26;k++){var q=document.createElement('i'),an=k/26*Math.PI*2,dd=70+Math.random()*110;q.className='cfb';q.style.cssText='left:'+ox+'px;top:'+oy+'px;--bx:'+Math.cos(an)*dd+'px;--by:'+Math.sin(an)*dd+'px;background:'+C[k%C.length]+';animation-delay:'+(k%3)*.08+'s';c.appendChild(q)}for(var j=0;j<3;j++){var rg=document.createElement('u');rg.className='cfr';rg.style.cssText='left:'+ox+'px;top:'+oy+'px;animation-delay:'+j*.25+'s';c.appendChild(rg)}$('wFab').classList.add('wwin');setTimeout(function(){$('wFab').classList.remove('wwin')},3600);document.body.appendChild(c);setTimeout(function(){c.remove()},4200)}
+function add(v){v=Math.round(+v);if(!(v>0&&v<=5000))return;var b4=sum();st.log.push(v);sv();draw();if(b4<st.goal&&sum()>=st.goal)boom();var s=$('wSvg');s.classList.remove('sp');void s.getBoundingClientRect();s.classList.add('sp')}
+function open(o){$('wPanel').classList.toggle('hid',!o);$('wFab').setAttribute('aria-expanded',o)}
+$('wFab').onclick=function(e){e.stopPropagation();open($('wPanel').classList.contains('hid'))};$('wX').onclick=function(){open(false)};$('wPanel').onclick=function(e){e.stopPropagation()};
+document.addEventListener('click',function(){open(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false)});
+document.querySelectorAll('#wSz button').forEach(function(b){b.onclick=function(){st.goal=+b.textContent;sv();draw()}});
+$('wPlus').onclick=function(){add($('wAmt').value);$('wAmt').value=''};$('wAmt').addEventListener('keydown',function(e){if(e.key==='Enter')$('wPlus').onclick()});
+$('wUndo').onclick=function(){st.log.pop();sv();draw()};$('wReset').onclick=function(){st.log=[];sv();draw()};
+setTimeout(draw,50);draw();
+document.querySelectorAll('#cTopic button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#cTopic button').forEach(function(x){x.removeAttribute('aria-pressed')});b.setAttribute('aria-pressed','true');var m=$('cMsg');m.value='['+b.textContent+'] '+m.value.replace(/^\[[^\]]+\]\s*/,'');m.focus()}});
+})();
+
+(function(){var $=function(i){return document.getElementById(i)},K='forge-rate',v=0,L=['','Poor','Fair','Good','Great','Excellent'],B=document.querySelectorAll('#rStars button');
+try{v=+localStorage.getItem(K)||0}catch(e){}
+function show(n,msg){B.forEach(function(b){b.classList.toggle('on',+b.dataset.v<=n)});$('rTxt').textContent=msg||(n?n+' / 5 · '+L[n]:'Tap a star to rate.')}
+B.forEach(function(b){b.onmouseenter=function(){show(+b.dataset.v)};b.onmouseleave=function(){show(v)};b.onclick=function(){v=+b.dataset.v;try{localStorage.setItem(K,v)}catch(e){}show(v,'Thank you! '+v+' / 5 · '+L[v]);B.forEach(function(x){x.classList.remove('pop')});void b.offsetWidth;b.classList.add('pop')}});
+$('rSend').onclick=function(){if(!v){$('rNote').textContent='Pick a star rating first.';return}var h=$('cWa').getAttribute('href');if(!h){$('rNote').textContent='Contact details coming soon. Your rating is saved on this device.';return}window.open(h+'?text='+encodeURIComponent('⭐ New rating from a client on your website (Forge by Hadi)\nRating: '+v+'/5 ('+L[v]+')'+($('rMsg').value.trim()?'\n\n'+$('rMsg').value.trim():'')),'_blank','noopener')};
+show(v);})();
+
+(function(){var $=function(i){return document.getElementById(i)},U='https://api.counterapi.dev/v1/forge-by-hadi-ratings',sent=0;
+try{sent=+localStorage.getItem('forge-rate-sent')||0}catch(e){}
+function render(c){var t=c.reduce(function(a,b){return a+b},0),box=$('rCom');box.textContent='';if(!t){var p=document.createElement('p');p.className='mut';p.style.textAlign='center';p.textContent='No ratings yet. Be the first!';box.appendChild(p);return}
+ var av=c.reduce(function(a,b,i){return a+b*(i+1)},0)/t,d=document.createElement('div');d.className='avg';var b=document.createElement('b');b.textContent=av.toFixed(1);var sp=document.createElement('span');sp.className='mut';sp.textContent=' ★ average · '+t+(t===1?' rating':' ratings');d.appendChild(b);d.appendChild(sp);box.appendChild(d);
+ for(var i=5;i>=1;i--){var r=document.createElement('div');r.className='rrow';var l=document.createElement('span');l.textContent=i+' ★';var bar=document.createElement('div');bar.className='rbar';var f=document.createElement('i');f.style.width='0%';bar.appendChild(f);var n=document.createElement('span');n.textContent=c[i-1];n.style.textAlign='right';r.appendChild(l);r.appendChild(bar);r.appendChild(n);box.appendChild(r);(function(f,w){setTimeout(function(){f.style.width=w+'%'},60)})(f,c[i-1]/t*100)}}
+function load(){Promise.all([1,2,3,4,5].map(function(i){return fetch(U+'/s'+i).then(function(r){return r.ok?r.json():{count:0}}).then(function(j){return +j.count||0})})).then(render).catch(function(){var box=$('rCom');box.textContent='';var p=document.createElement('p');p.className='mut';p.style.textAlign='center';p.textContent='Could not load everyone’s ratings right now.';box.appendChild(p)})}
+function submit(n){if(sent===n)return;var ch=Promise.resolve();if(sent)ch=fetch(U+'/s'+sent+'/down');ch.then(function(){return fetch(U+'/s'+n+'/up')}).then(function(r){if(!r.ok)throw 0;sent=n;try{localStorage.setItem('forge-rate-sent',n)}catch(e){}load()}).catch(function(){})}
+document.querySelectorAll('#rStars button').forEach(function(b){b.addEventListener('click',function(){submit(+b.dataset.v)})});
+window.addEventListener('hashchange',function(){if(location.hash==='#rate')load()});load();})();
 </script>
 </body>
 </html>
